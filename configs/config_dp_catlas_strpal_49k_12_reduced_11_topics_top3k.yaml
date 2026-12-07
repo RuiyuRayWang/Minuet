@@ -1,0 +1,46 @@
+name: "catlas_strpal_49k_12_reduced_11_topics"
+tmp_dir: '/tmp'
+dataset:
+  genome_fasta: 'data/resources/mm10.fa'
+  chrom_sizes: 'data/resources/mm10.chrom.sizes'
+  out_dir: 'data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k'
+  out_fn: 'regions_and_topics.bed'
+  bed_file:
+  train_ratio: 0.8
+  val_ratio: 0.1
+  random_seed: 4
+  augment: True
+  augment_kwargs:
+    random_shift: True
+    augment_multiplier: 3
+    extension: 100
+    rc_prob: 0.0
+  valid_bases: ['A', 'C', 'G', 'T']  # or ['A', 'C', 'G', 'T', 'N']
+  data_path:
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic1.bed', 0]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic3.bed', 1]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic4.bed', 2]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic5.bed', 3]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic6.bed', 4]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic7.bed', 5]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic8.bed', 6]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic9.bed', 7]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic10.bed', 8]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic11.bed', 9]
+    - ['data/Catlas_ATAC_STR-PAL_2025-06-26_49k_12_reduced_11_Topics_top_3k/bed/Topic12.bed', 10]
+train:
+  model: 'Minuet'
+  lr_init: 1e-4
+  decay_rate: 0.333
+  weight_decay: 5e-1
+  batch_size: 512
+  focal_loss:
+    alpha: 2.0
+    gamma: 4.0
+  epochs: 2000
+  num_workers: 1
+  save_every_n_epochs: 10
+  resume_from_checkpoint: False
+  checkpoint:
+    path: 
+    resume_from_epoch: 0

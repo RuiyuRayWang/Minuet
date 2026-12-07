@@ -1,0 +1,23 @@
+{
+  "preprocessing_info": {
+    "random_seed": 4,
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.09999999999999995,
+    "config_file": "/home/ray/DeepPallidum/configs/config_dm_catlas_strpal_49k_12_reduced_11_topics_top3k.yaml",
+    "timestamp": "2025-08-10T10:54:37.031773"
+  },
+  "dataset_sizes": {
+    "original_total": 26738,
+    "train_original": 21390,
+    "validation": 2673,
+    "test": 2675
+  },
+  "file_paths": {
+    "train_file": "regions_and_topics_train.bed",
+    "val_file": "regions_and_topics_val.bed",
+    "test_file": "regions_and_topics_test.bed",
+    "genome_fasta": "data/resources/mm10.fa",
+    "chrom_sizes": "data/resources/mm10.chrom.sizes"
+  }
+}
